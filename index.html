@@ -85,6 +85,7 @@
             <div class="actions" id="hero-actions"></div>
         </div>
         <figure class="portrait">
+            <div class="orbit" aria-hidden="true"><span class="planet"></span><span class="moon"></span></div>
             <img id="hero-photo" alt="" width="800" height="800">
         </figure>
     </section>
@@ -152,20 +153,20 @@
         </div>
     </section>
 
-    <section class="section section-contact" id="contact">
-        <div class="wrap">
-            <div class="contact-panel reveal">
-                <h2 class="contact-title">Contact</h2>
-                <a class="contact-email" id="contact-email" href="#"></a>
-                <ul class="contact-links" id="contact-links"></ul>
-            </div>
-        </div>
-    </section>
 </main>
 
-<footer class="site-footer">
-    <div class="wrap footer-inner">
+<!-- Footer doubles as the Contact section -->
+<footer class="site-footer" id="contact">
+    <div class="wrap footer-main">
+        <div>
+            <h2 class="contact-title">Contact</h2>
+            <a class="contact-email" id="contact-email" href="#"></a>
+        </div>
+        <ul class="contact-links" id="contact-links"></ul>
+    </div>
+    <div class="wrap footer-bottom">
         <p id="footer-name"></p>
+        <a class="to-top" href="#top">Back to top <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
     </div>
 </footer>
 </body>

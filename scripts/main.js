@@ -45,9 +45,18 @@
     function onScroll() {
         ticking = false;
         root.classList.toggle('scrolled', window.scrollY > 8);
+        var max = document.documentElement.scrollHeight - window.innerHeight;
         if (progress) {
-            var max = document.documentElement.scrollHeight - window.innerHeight;
             progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(window.scrollY / max, 1) : 0) + ')';
+        }
+        // The footer (Contact) can't reach the middle of the screen, so mark it
+        // active in the menu once the page is scrolled to the bottom
+        if (max > 0 && window.scrollY >= max - 4) {
+            var contact = document.querySelector('#site-nav a[href="#contact"]');
+            if (contact) {
+                document.querySelectorAll('#site-nav a[aria-current]').forEach(function (a) { a.removeAttribute('aria-current'); });
+                contact.setAttribute('aria-current', 'true');
+            }
         }
     }
     window.addEventListener('scroll', function () {
@@ -169,7 +178,7 @@
                 if (link) link.setAttribute('aria-current', 'true');
             });
         }, { rootMargin: '-40% 0px -55% 0px' });
-        document.querySelectorAll('main section[id]').forEach(function (s) { navObserver.observe(s); });
+        document.querySelectorAll('main section[id], footer[id]').forEach(function (s) { navObserver.observe(s); });
     }
 
     var revealObserver = new IntersectionObserver(function (entries) {

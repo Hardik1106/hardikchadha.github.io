@@ -3,7 +3,7 @@
    Hero, then sections with the title on the left and content on the right.
    Each section has its own form: tiles (skills), a featured card with an
    animated litmus test (research), a timeline (experience), cards (projects),
-   tabs (coursework), cards (achievements) and a gradient panel (contact).
+   tabs (coursework), cards (achievements) and a violet footer that holds Contact.
    ========================================================================== */
 
 /* Palette: near-neutral backgrounds, violet as the main colour, orange as a
@@ -27,12 +27,12 @@
     --btn-hover: #5b21b6;
     --accent: #c2410c;
     --accent-bright: #f97316;
-    --grad: linear-gradient(120deg, #7c3aed 0%, #c026d3 50%, #f97316 100%);
-    /* mirrored version for the moving shimmer, so violet is always visible */
-    --grad-loop: linear-gradient(120deg, #7c3aed 0%, #c026d3 25%, #f97316 50%, #c026d3 75%, #7c3aed 100%);
-    --photo-block: linear-gradient(150deg, #8b5cf6, #6d28d9);
+    /* surname: a violet-only fade in the site's primary colours */
+    --grad: linear-gradient(100deg, #5b21b6 0%, #7c3aed 55%, #8b5cf6 100%);
+    /* violet-only gradient for every decorative line */
+    --grad-line: linear-gradient(90deg, #6d28d9, #a78bfa);
     --glow-a: rgb(139 92 246 / .14);
-    --glow-b: rgb(236 72 153 / .07);
+    --glow-b: rgb(167 139 250 / .10);
     --spot: rgb(139 92 246 / .08);
     --shadow: 0 1px 2px rgb(31 22 54 / .05), 0 14px 34px -16px rgb(76 29 149 / .22);
     --panel: #1c1530;
@@ -66,11 +66,10 @@
     --btn-hover: #6d28d9;
     --accent: #fb923c;
     --accent-bright: #fb923c;
-    --grad: linear-gradient(120deg, #a78bfa 0%, #e879f9 50%, #fb923c 100%);
-    --grad-loop: linear-gradient(120deg, #a78bfa 0%, #e879f9 25%, #fb923c 50%, #e879f9 75%, #a78bfa 100%);
-    --photo-block: linear-gradient(150deg, #8b5cf6, #5b21b6);
+    --grad: linear-gradient(100deg, #a78bfa 0%, #b79cff 55%, #c4b5fd 100%);
+    --grad-line: linear-gradient(90deg, #8b5cf6, #c4b5fd);
     --glow-a: rgb(139 92 246 / .16);
-    --glow-b: rgb(217 70 239 / .05);
+    --glow-b: rgb(139 92 246 / .08);
     --spot: rgb(167 139 250 / .10);
     --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 18px 40px -20px rgb(0 0 0 / .7);
     --panel: #0c0a14;
@@ -139,7 +138,7 @@ p { text-wrap: pretty; }
 .progress {
     position: fixed; top: 0; left: 0; right: 0; z-index: 60;
     height: 3px;
-    background: var(--grad);
+    background: var(--grad-line);
     transform: scaleX(0); transform-origin: 0 50%;
     pointer-events: none;
 }
@@ -283,10 +282,9 @@ main.glow-on::after { opacity: 1; }
     margin: 0 0 22px;
     font: 500 clamp(3.1rem, 7.6vw, 5.4rem)/.98 var(--serif);
     letter-spacing: -.035em;
-    font-variation-settings: "opsz" 144;
 }
 /* each word slides up from behind a mask */
-.hero h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .04em .1em 0; margin-bottom: -.1em; }
+.hero h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding: .02em .06em .12em .1em; margin: -.02em -.06em -.12em -.1em; }
 .hero h1 .w > span {
     display: inline-block;
     animation: rise 1s var(--ease) backwards;
@@ -295,17 +293,15 @@ main.glow-on::after { opacity: 1; }
 @keyframes rise { from { transform: translateY(110%); } }
 
 .grad-text {
-    background: var(--grad-loop);
-    background-size: 200% 100%;
+    background: var(--grad);
     -webkit-background-clip: text; background-clip: text;
     color: transparent;
-    animation: rise 1s var(--ease) backwards, shimmer 7s ease-in-out 1.2s infinite alternate;
+    animation: rise 1s var(--ease) backwards;
 }
 .hero h1 .w > .grad-text {
-    animation: rise 1s var(--ease) backwards, shimmer 7s ease-in-out infinite alternate;
-    animation-delay: 260ms, 1.2s;
+    animation: rise 1s var(--ease) backwards;
+    animation-delay: 260ms;
 }
-@keyframes shimmer { to { background-position: 100% 0; } }
 
 .eyebrow, .lede, .actions { animation: fade-up .8s var(--ease) backwards; }
 .eyebrow { animation-delay: 60ms; }
@@ -327,26 +323,53 @@ main.glow-on::after { opacity: 1; }
 .social-inline:empty { display: none; }
 .social-inline .icon-btn { width: 44px; height: 44px; }
 
-/* Photo with an animated gradient block behind it; tilts with the cursor */
+/* Photo in orbit: circular portrait, a dashed orbit ring, and a small orange
+   planet + violet moon circling it (a nod to space). Tilts with the cursor. */
 .portrait {
-    position: relative; margin: 0; padding: 0 16px 16px 0;
+    position: relative;
+    justify-self: end;
+    width: 320px; aspect-ratio: 1 / 1;
+    margin: 0;
+    display: grid; place-items: center;
     transition: transform .5s var(--ease);
-    transform-style: preserve-3d;
     animation: pop 1s var(--ease) .2s backwards;
 }
 @keyframes pop { from { opacity: 0; transform: scale(.94) translateY(16px); } }
+/* soft violet glow behind the photo */
 .portrait::before {
     content: "";
-    position: absolute; inset: 16px 0 0 16px;
-    background: var(--photo-block);
-    border-radius: 20px;
+    position: absolute; inset: 8%;
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--primary-bright) 28%, transparent), transparent 68%);
+    transform: scale(1.25);
 }
 .portrait img {
-    position: relative;
-    width: 100%; aspect-ratio: 4 / 5;
-    object-fit: cover; object-position: 50% 28%;
-    border-radius: 20px;
+    position: relative; z-index: 1;
+    width: 76%; aspect-ratio: 1 / 1;
+    object-fit: cover; object-position: 50% 22%;
+    border-radius: 50%;
+    border: 5px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--primary-bright), var(--shadow);
     background: var(--hover);
+}
+.orbit {
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    border: 1.5px dashed color-mix(in srgb, var(--primary-bright) 50%, transparent);
+    animation: spin 28s linear infinite;
+}
+.planet, .moon { position: absolute; border-radius: 50%; }
+.planet {
+    top: 50%; left: 0;
+    width: 16px; height: 16px; margin: -8px 0 0 -8px;
+    background: radial-gradient(circle at 35% 30%, #fed7aa, var(--accent-bright) 55%, #c2410c);
+    box-shadow: 0 0 14px rgb(249 115 22 / .55);
+}
+.moon {
+    top: 50%; right: 0;
+    width: 8px; height: 8px; margin: -4px -4px 0 0;
+    background: var(--primary-bright);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--primary-bright) 70%, transparent);
 }
 
 /* ---------- Sections ---------- */
@@ -371,7 +394,7 @@ main.glow-on::after { opacity: 1; }
     display: block;
     width: 34px; height: 3px; margin-top: 12px;
     border-radius: 3px;
-    background: var(--grad);
+    background: var(--grad-line);
     transform: scaleX(0); transform-origin: left;
     transition: transform .8s var(--ease) .25s;
 }
@@ -497,8 +520,7 @@ main.glow-on::after { opacity: 1; }
 .entry.featured::before {
     content: "";
     position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
-    background: var(--grad); background-size: 100% 200%;
-    animation: shimmer 5s ease-in-out infinite alternate;
+    background: linear-gradient(180deg, var(--primary-bright), var(--primary));
 }
 .entry.featured h3 { font-size: clamp(1.45rem, 2.6vw, 1.8rem); line-height: 1.2; }
 .entry.featured .entry-desc { font-size: 1.04rem; color: var(--ink); }
@@ -583,7 +605,7 @@ main.glow-on::after { opacity: 1; }
     content: "";
     position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px;
     border-radius: 2px;
-    background: var(--grad);
+    background: linear-gradient(180deg, var(--primary-bright), color-mix(in srgb, var(--primary-bright) 15%, transparent));
     transform: scaleY(0); transform-origin: top;
     transition: transform 1.4s var(--ease) .2s;
 }
@@ -697,41 +719,44 @@ main.glow-on::after { opacity: 1; }
     100% { transform: translateY(0); }
 }
 
-/* ---------- Contact: gradient panel ---------- */
+/* ---------- Footer = Contact: full-width violet band ---------- */
 @keyframes spin { to { transform: rotate(360deg); } }
-.section-contact { padding-bottom: 88px; }
-.contact-panel {
+.site-footer {
     position: relative; isolation: isolate; overflow: hidden;
-    padding: 56px clamp(24px, 6vw, 64px);
-    border-radius: 26px;
-    clip-path: inset(0 round 26px);
     background: linear-gradient(135deg, #3b0f84 0%, #5b21b6 55%, #6d28d9 100%);
     color: #fff;
 }
-/* a soft light that drifts slowly across the panel (no colour mixing) */
-.contact-panel::before {
+/* a soft light that drifts slowly across the band (no colour mixing) */
+.site-footer::before {
     content: "";
     position: absolute; inset: -50%; z-index: -1;
-    background: radial-gradient(30% 35% at 50% 50%, rgb(255 255 255 / .16), transparent 70%);
-    animation: sheen 14s ease-in-out infinite alternate;
+    background: radial-gradient(28% 40% at 50% 50%, rgb(255 255 255 / .14), transparent 70%);
+    animation: sheen 16s ease-in-out infinite alternate;
 }
 @keyframes sheen {
-    from { transform: translate(-22%, -12%); }
-    to   { transform: translate(24%, 14%); }
+    from { transform: translate(-22%, -10%); }
+    to   { transform: translate(24%, 12%); }
 }
-.contact-panel::after {
+/* faint dot grid on the right-hand side */
+.site-footer::after {
     content: "";
     position: absolute; inset: 0; z-index: -1;
     background-image: radial-gradient(rgb(255 255 255 / .09) 1px, transparent 1px);
     background-size: 22px 22px;
-    -webkit-mask-image: linear-gradient(100deg, transparent 30%, #000 85%);
-    mask-image: linear-gradient(100deg, transparent 30%, #000 85%);
+    -webkit-mask-image: linear-gradient(100deg, transparent 35%, #000 90%);
+    mask-image: linear-gradient(100deg, transparent 35%, #000 90%);
 }
-.contact-title { margin: 0 0 18px; font: 500 clamp(2.2rem, 5vw, 3.2rem)/1.05 var(--serif); letter-spacing: -.03em; }
+
+.footer-main {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 20px 40px;
+    flex-wrap: wrap;
+    padding: 34px 0 24px;
+}
+.contact-title { margin: 0 0 6px; font: 500 1.5rem/1.2 var(--serif); letter-spacing: -.015em; }
 .contact-email {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding-bottom: 4px;
-    font: 400 clamp(1.1rem, 2.4vw, 1.55rem)/1.3 var(--serif);
+    display: inline-flex; align-items: center; gap: 8px;
+    padding-bottom: 2px;
+    font: 400 1.08rem/1.4 var(--sans);
     color: #fff; text-decoration: none;
     border-bottom: 1.5px solid rgb(255 255 255 / .55);
     overflow-wrap: break-word;
@@ -741,22 +766,29 @@ main.glow-on::after { opacity: 1; }
 .contact-email:hover { border-color: #fff; }
 .contact-email:hover .i { transform: translate(3px, -3px); }
 
-.contact-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 0; padding: 0; list-style: none; }
+.contact-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .contact-links a {
     display: inline-flex; align-items: center;
-    height: 40px; padding: 0 16px;
+    height: 34px; padding: 0 14px;
     border: 1px solid rgb(255 255 255 / .25); border-radius: 999px;
     background: rgb(255 255 255 / .08);
-    font-size: .92rem; font-weight: 500; color: #fff; text-decoration: none;
+    font-size: .86rem; font-weight: 500; color: #fff; text-decoration: none;
     -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
     transition: background-color .2s ease, transform .2s var(--ease);
 }
 .contact-links a:hover { background: rgb(255 255 255 / .2); transform: translateY(-2px); }
 
-/* ---------- Footer ---------- */
-.site-footer { border-top: 1px solid var(--line); }
-.footer-inner { padding: 24px 0; font-size: .86rem; color: var(--ink-3); }
-.footer-inner p { margin: 0; }
+.footer-bottom {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 12px 0 14px;
+    border-top: 1px solid rgb(255 255 255 / .16);
+    font-size: .82rem; color: rgb(255 255 255 / .72);
+}
+.footer-bottom p { margin: 0; }
+.to-top { display: inline-flex; align-items: center; gap: 6px; color: rgb(255 255 255 / .85); text-decoration: none; }
+.to-top:hover { color: #fff; }
+.to-top .i { transition: transform .2s var(--ease); }
+.to-top:hover .i { transform: translateY(-3px); }
 
 /* ---------- Scroll reveal (only when JS is running) ---------- */
 .js .reveal {
@@ -786,10 +818,17 @@ main.glow-on::after { opacity: 1; }
 
 @media (max-width: 720px) {
     body { font-size: 16px; }
-    .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 32px 0 56px; }
-    .portrait { order: -1; max-width: 220px; padding: 0 12px 12px 0; }
-    .portrait::before { inset: 12px 0 0 12px; border-radius: 18px; }
-    .portrait img { border-radius: 18px; }
+    /* Phone hero: smaller orbiting photo, then text */
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 30px 0 52px; }
+    .portrait { order: -1; justify-self: start; width: 168px; }
+    .portrait img { border-width: 4px; }
+    .planet { width: 12px; height: 12px; margin: -6px 0 0 -6px; }
+    .moon { width: 6px; height: 6px; margin: -3px -3px 0 0; }
+    .eyebrow { margin-bottom: 14px; line-height: 1.6; }
+    .eyebrow > span:not(.sep) { display: block; }
+    .eyebrow .sep { display: none; }
+    .hero h1 { margin-bottom: 18px; font-size: clamp(3rem, 14vw, 3.6rem); }
+    .lede { margin-bottom: 26px; }
     main::before, main::after { height: 1000px; }
     main::before {
         background:
@@ -802,17 +841,17 @@ main.glow-on::after { opacity: 1; }
     .section-body > .entry.featured:first-child,
     .section-intro + .entry.featured { padding: 22px 18px 20px 22px; }
     .skills, #project-list, .achievements { grid-template-columns: minmax(0, 1fr); }
-    .contact-panel { padding: 40px 24px; border-radius: 22px; clip-path: inset(0 round 22px); }
-    .contact-email { font-size: clamp(1rem, 4.8vw, 1.3rem); }
+    .footer-main { flex-direction: column; align-items: flex-start; gap: 16px; padding: 28px 0 20px; }
+    .contact-email { font-size: 1rem; }
 }
 
 @media (max-width: 480px) {
     .wrap { width: min(100% - 40px, var(--wrap)); }
     .eyebrow { font-size: .72rem; letter-spacing: .06em; }
-    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .actions .btn { padding: 0 12px; }
-    .social-inline { grid-column: 1 / -1; }
-    .actions > a:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; }
+    /* Résumé + Email on the first row; SERC profile + icons on the second */
+    .actions { gap: 10px; }
+    .actions > .btn { flex: 1 1 calc(50% - 5px); padding: 0 12px; }
+    .social-inline { flex: none; }
     .ach-list li { flex-direction: column; gap: 0; }
     .news li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
     .ach-list small { text-align: left; }

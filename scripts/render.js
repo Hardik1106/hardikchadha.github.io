@@ -100,7 +100,9 @@
     var parts = name.trim().split(/\s+/);
     var last = parts.length > 1 ? parts.pop() : '';
     fill('brand', esc(name) + '<span>.</span>');
-    fill('hero-tagline', esc(P.tagline));
+    // Tagline parts split on " · " so phones can show them as separate lines
+    fill('hero-tagline', String(P.tagline || '').split(/\s+·\s+/).map(function (t) { return '<span>' + esc(t) + '</span>'; })
+        .join('<span class="sep" aria-hidden="true"> · </span>'));
     fill('hero-name',
         '<span class="w"><span style="--i:0">' + esc(parts.join(' ')) + '</span></span>' +
         (last ? '<br><span class="w"><span class="grad-text" style="--i:1">' + esc(last) + '</span></span>' : ''));
