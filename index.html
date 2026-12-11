@@ -1,298 +1,172 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>    <meta charset="UTF-8">    <meta name="viewport" content="width=device-width, initial-scale=1.0">    <title>Hardik Chadha</title>    <!-- Favicon -->    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/1157/1157109.png" type="image/png">
-    <link rel="shortcut icon" href="https://cdn-icons-png.flaticon.com/512/1157/1157109.png" type="image/png">
-    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/1157/1157109.png">
-      <link rel="stylesheet" href="styles/home.css">
-    <link rel="stylesheet" href="styles/blog.css">
-    <link rel="stylesheet" href="styles/resume.css">    <link rel="stylesheet" href="styles/socials.css">
-    <link rel="stylesheet" href="styles/mobile-fixes.css">
-    <script src="handlers/home.js"></script>
-    <script src="handlers/blog.js"></script>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hardik Chadha</title>
+    <meta name="description" content="Hardik Chadha: undergraduate researcher at SERC, IIIT Hyderabad, working on formal methods, software testing and verification.">
+    <meta property="og:title" content="Hardik Chadha">
+    <meta property="og:description" content="Undergraduate researcher at SERC, IIIT Hyderabad, working on formal methods, software testing and verification.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://hardik1106.github.io/hardikchadha.github.io/">
+    <meta property="og:image" content="https://hardik1106.github.io/hardikchadha.github.io/media/My_Picture.jpeg">
+    <meta property="og:image:width" content="800">
+    <meta property="og:image:height" content="800">
+    <meta property="og:image:alt" content="Portrait of Hardik Chadha">
+    <meta name="twitter:card" content="summary">
+    <link rel="canonical" href="https://hardik1106.github.io/hardikchadha.github.io/">
+    <meta name="theme-color" content="#faf9fc" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#100e17" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+
+    <script>
+        (function () {
+            var root = document.documentElement, t = null;
+            try {
+                t = localStorage.getItem('theme');
+                if (!t) { var legacy = localStorage.getItem('darkMode'); if (legacy) t = legacy === 'true' ? 'dark' : 'light'; }
+            } catch (e) {}
+            if (!t) t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            root.dataset.theme = t;
+            root.classList.add('js');
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+
+    <!-- Content lives in /data. Edit those files to update the site. -->
+    <script src="data/profile.js" defer></script>
+    <script src="data/skills.js" defer></script>
+    <script src="data/news.js" defer></script>
+    <script src="data/research.js" defer></script>
+    <script src="data/publications.js" defer></script>
+    <script src="data/experience.js" defer></script>
+    <script src="data/projects.js" defer></script>
+    <script src="data/education.js" defer></script>
+    <script src="data/achievements.js" defer></script>
+    <script src="scripts/render.js" defer></script>
+    <script src="scripts/main.js" defer></script>
 </head>
 <body>
-<nav>
-    <a href="#home">Home</a>
-    <a href="#about-heading">About</a>
-    <a href="#education-heading">Education</a>
-    <a href="#achievments-heading">Achievements</a>
-    <a href="#skills-heading">Skills</a>
-    <a href="#blog-section-heading">Blogs</a>
-    <a href="#resume-heading">Resume</a>
-    <a href="#socials-heading">Socials</a>
-</nav>
-<div class="mode-switch">
-    <input type="checkbox" id="darkModeSwitch" aria-label="Toggle dark mode">
-    <label for="darkModeSwitch"></label>
-</div>
-<hr class="section-divider">    <div id="home">
-        <h1 class="main_heading"><a href="">Hardik Chadha</a></h1>
-        <img src="media/My_Picture.jpeg" id="profilepic" alt="Profile_Picture"> 
-    </div>
-    <hr width="80%">
-    <h2 class="section-heading" id="about-heading">About Me</h2>
-    <div id="about">
-        <p>
-        I am from Jalandhar, Punjab and have completed my schooling from Innocent Hearts School, Green Model Town, Jalandhar.<br>
-        I am currently pursuing my B.Tech and M.S in Computer Science and Engineering at the International Institute of Information Technology (IIITH).<br>
-        In addition to my academic pursuits, I am interested in sports and have played Table Tennis at the National Level.<br>
-        I am currently involved in research at the 
-        <a href="https://serc.iiit.ac.in/" target="_blank" rel="noopener" style="text-decoration: none; color: #1b9d8c; font-weight: 500; font-family: 'Segoe UI', Arial, sans-serif; transition: color 0.2s;">
-        Software Engineering Research Center (SERC) Lab</a>, IIIT Hyderabad, under the guidance of 
-        <a href="https://sites.google.com/view/abhishek-singh/home" target="_blank" rel="noopener" style="text-decoration: none; color: #1b9d8c; font-weight: 500; font-family: 'Segoe UI', Arial, sans-serif; transition: color 0.2s;">
-        Prof. Abhishek Kr Singh</a>.
-        My work focuses on <strong>Trustworthy Automated Programming</strong>, aiming to reduce ambiguity in AI-generated code by aligning natural language intent with formal specifications.
-        </p>
-    </div>
-    <hr width="80%">
-    <h2 class="section-heading" id="education-heading">Education Background</h2>
-    <div id="education">
-        <div class="education-container">
-            <div class="education-card">
-                <h3>International Institute of Information Technology (IIITH)</h3>
-                <h4>B.Tech and M.S in Computer Science and Engineering, 2023 - Present</h4>
-                <p class="education-score">CGPA: 9.39</p>
-                <div class="semester-grid">
-                    <div class="semester-block">
-                        <h5>First Semester</h5>
-                        <ul>
-                            <li>Computer Programming</li>
-                            <li>Digital Systems & Microcontrollers</li>
-                            <li>Discrete Mathematics</li>
-                            <li>Real Analysis</li>
-                        </ul>
-                    </div>
-                    <div class="semester-block">
-                        <h5>Second Semester</h5>
-                        <ul>
-                            <li>Data Structures and Algorithms</li>
-                            <li>Computer System Organization</li>
-                            <li>Internet of Things</li>
-                            <li>Introduction to Software Systems</li>
-                            <li>Linear Algebra</li>
-                        </ul>
-                    </div>
-                    <div class="semester-block">
-                        <h5>Third Semester</h5>
-                        <ul>
-                            <li>Operating Systems & Networks</li>
-                            <li>Algorithm Analysis & Design</li>
-                            <li>Science I</li>
-                            <li>Probability & Statistics</li>
-                            <li>Automata Theory</li>
-                            <li>Data & Applications</li>
-                            <li>Embedded Systems Workshop</li>
-                        </ul>
-                    </div>
-                    <div class="semester-block">
-                        <h5>Fourth Semester</h5>
-                        <ul>
-                            <li>Design & Analysis of Software Systems</li>
-                            <li>Machine, Data & Learning</li>
-                            <li>Science II</li>
-                            <li>Intro to Human Sciences</li>
-                            <li>Intro to Coding Theory</li>
-                            <li>Intro to Quantum Information & Computing</li>
-                            <li>Intro to Brain & Cognition</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+<div class="progress" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
 
-            <div class="education-card">
-                <h3>Innocent Hearts School</h3>
-                <h4>XI-XII, 2021 - 2023</h4>
-                <p class="education-score">Percentage: 94%</p>
-                <div class="subjects-list">
-                    <ul>
-                        <li>Physics</li>
-                        <li>Chemistry</li>
-                        <li>Maths</li>
-                        <li>English</li>
-                        <li>Informatics Practices</li>
-                    </ul>
-                </div>
-            </div>
+<header class="site-header">
+    <div class="wrap header-inner">
+        <a class="brand" id="brand" href="#top" aria-label="Back to top"></a>
+        <nav id="site-nav" aria-label="Primary">
+            <a href="#news">News</a>
+            <a href="#research">Research</a>
+            <a href="#publications">Publications</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle colour theme">
+            <svg class="i icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="i icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+    </div>
+</header>
 
-            <div class="education-card">
-                <h3>Innocent Hearts School</h4>
-                <h4>X, 2021</h4>
-                <p class="education-score">Percentage: 93%</p>
-                <div class="subjects-list">
-                    <ul>
-                        <li>Science</li>
-                        <li>Maths</li>
-                        <li>English</li>
-                        <li>Social Science</li>
-                        <li>Hindi</li>
-                        <li>Punjabi</li>
-                    </ul>
-                </div>
+<main id="main">
+    <section class="wrap hero" id="top">
+        <div class="hero-text">
+            <p class="eyebrow" id="hero-tagline"></p>
+            <h1 id="hero-name"></h1>
+            <p class="lede" id="hero-intro"></p>
+            <div class="actions" id="hero-actions"></div>
+        </div>
+        <figure class="portrait">
+            <img id="hero-photo" alt="" width="800" height="800">
+        </figure>
+    </section>
+
+    <!-- Each section: title on the left, content on the right (stacked on phones). -->
+    <section class="section" id="about">
+        <div class="wrap section-grid">
+            <h2 class="section-title reveal">About</h2>
+            <div class="section-body">
+                <div class="prose reveal" id="about-text"></div>
+                <div class="skills" id="skills"></div>
             </div>
         </div>
+    </section>
+
+    <section class="section" id="news" hidden>
+        <div class="wrap section-grid">
+            <h2 class="section-title reveal">News</h2>
+            <div class="section-body"><ul class="news" id="news-list"></ul></div>
+        </div>
+    </section>
+
+    <section class="section" id="research">
+        <div class="wrap section-grid">
+            <h2 class="section-title reveal">Research</h2>
+            <div class="section-body" id="research-list"></div>
+        </div>
+    </section>
+
+    <section class="section" id="publications">
+        <div class="wrap section-grid">
+            <h2 class="section-title reveal">Publications</h2>
+            <div class="section-body" id="publication-list"></div>
+        </div>
+    </section>
+
+    <section class="section" id="experience">
+        <div class="wrap section-grid">
+            <h2 class="section-title reveal">Experience</h2>
+            <div class="section-body" id="experience-list"></div>
+        </div>
+    </section>
+
+    <section class="section" id="projects">
+        <div class="wrap section-grid">
+            <div class="section-side reveal">
+                <h2 class="section-title">Projects</h2>
+                <a class="side-link" id="github-link" href="#" target="_blank" rel="noopener">GitHub <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            </div>
+            <div class="section-body" id="project-list"></div>
+        </div>
+    </section>
+
+    <section class="section" id="education">
+        <div class="wrap section-grid">
+            <h2 class="section-title reveal">Education</h2>
+            <div class="section-body" id="edu-list"></div>
+        </div>
+    </section>
+
+    <section class="section" id="achievements">
+        <div class="wrap section-grid">
+            <h2 class="section-title reveal">Achievements</h2>
+            <div class="section-body achievements" id="achievement-list"></div>
+        </div>
+    </section>
+
+    <section class="section section-contact" id="contact">
+        <div class="wrap">
+            <div class="contact-panel reveal">
+                <h2 class="contact-title">Contact</h2>
+                <a class="contact-email" id="contact-email" href="#"></a>
+                <ul class="contact-links" id="contact-links"></ul>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap footer-inner">
+        <p id="footer-name"></p>
     </div>
-    <hr width="80%">
-    <h2 class="section-heading" id="achievments-heading">Achievements</h2>
-    <!-- Note for future development: The ID "achievments" is misspelled (missing an "e").
-     Consider updating all instances to "achievements" for better maintainability.
-     Current HTML uses "achievments" to match existing CSS selectors. -->
-    <div id="achievments">
-        <div class="achievements-container">
-            <div class="achievement-card sports">
-                <h3>Table Tennis Achievements</h3>
-                <div class="achievement-content">
-                    <div class="achievement-group">
-                        <h4>National Level</h4>
-                        <ul>
-                            <li>65th National School Games Table Tennis Championships (2019-20)</li>
-                            <li>11th Sports Cadet & Sub Junior National Championship (2018)</li>
-                            <li>CBSE Nationals (2019)</li>
-                            <li>Multiple National Rankings Participant</li>
-                        </ul>
-                    </div>
-                    <div class="achievement-group">
-                        <h4>State Level</h4>
-                        <p>Multiple medals in Punjab State Table Tennis Championships</p>
-                    </div>
-                </div>
-            </div>
-            <div class="achievement-card academics">
-                <h3>Academic Achievements</h3>
-                <div class="achievement-content">
-                    <ul>
-                        <li>UGEE Rank: 78</li>
-                        <li>Class XII: 95%</li>
-                        <li>Class X: 94%</li>
-                        <li>Inspire Manak Award - Science Project</li>
-                        <li>Multiple Olympiad Awards (NSO, IMO, Green Olympiad)</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-    <hr width="80%">
-    <h2 class="section-heading" id="skills-heading">Skills</h2>
-    <div id="skills">
-        <div class="skills-container">
-            <div class="skill-card">
-                <h3>Programming Languages</h3>
-                <div class="skill-items">
-                    <span class="skill-item">C</span>
-                    <span class="skill-item">C++</span>
-                    <span class="skill-item">Python</span>
-                </div>
-            </div>
-            <div class="skill-card">
-                <h3>Web Development</h3>
-                <div class="skill-items">
-                    <span class="skill-item">HTML</span>
-                    <span class="skill-item">CSS</span>
-                    <span class="skill-item">JavaScript</span>
-                </div>
-            </div>
-            <div class="skill-card">
-                <h3>Other Skills</h3>
-                <div class="skill-items">
-                    <span class="skill-item">Table Tennis</span>
-                </div>
-            </div>
-        </div>
-    </div>
-    <hr width="80%">
-    <h2 class="section-heading" id="blog-section-heading">Blog Section</h2>
-    <div id="blog-section">
-        <div class="blog">            <h3>The Impact of Technology on Global Development</h3>
-            <p>Technological advancement has reshaped global economies and societies in the modern era. From artificial intelligence to renewable energy solutions, innovations continue to address challenges and create opportunities for sustainable development across the world.</p>
-            <div class="blog-actions">                <button onclick="openBlog('blog1.html')">Read More</button>                <hr width="60%">
-                <div class="like-counter">
-                    <img data-blog-id="blog1" class="like-button" src="media/like.png" alt="Like">
-                    <span id="blog1-likes">0</span> Likes
-                </div>
-                <hr width="60%">
-                <div class="comments-section">
-                    <h4>Comments</h4>
-                    <ul id="blog1-comments">
-                        <!-- Comments -->
-                    </ul>
-                    <input type="text" id="blog1-comment-input" placeholder="Add a comment">                    <button class="post-button" data-blog-id="blog1">Post</button>
-                    <button class="delete-button" data-blog-id="blog1">Delete Comments and Likes</button>
-                </div>
-            </div>
-        </div>
-        <div class="blog">            <h3>Shifting Power Dynamics in the 21st Century</h3>
-            <p>The international system is transforming from a unipolar to multipolar world order. This essay examines how economic centers of gravity are shifting, technological competition is intensifying, and new regional power blocs are forming in our rapidly evolving global landscape.</p>
-            <div class="blog-actions">                <button onclick="openBlog('blog2.html')">Read More</button>                <hr width="60%">
-                <div class="like-counter">
-                    <img data-blog-id="blog2" class="like-button" src="media/like.png" alt="Like">
-                    <span id="blog2-likes">0</span> Likes
-                </div>
-                <hr width="60%">
-                <div class="comments-section">
-                    <h4>Comments</h4>
-                    <ul id="blog2-comments">
-                        <!-- Comments -->
-                    </ul>
-                    <input type="text" id="blog2-comment-input" placeholder="Add a comment">                    <button class="post-button" data-blog-id="blog2">Post</button>
-                    <button class="delete-button" data-blog-id="blog2">Delete Comments and Likes</button>
-                </div>
-            </div>
-        </div>    </div>
-    <hr width="80%">
-    <h2 class="section-heading" id="resume-heading">My Resume</h2>
-        <div id="resume">
-            <div class="resume-container">
-                <div class="resume-card">
-                    <img class="resume-icon" src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Resume Icon">
-                    <h3 class="resume-title">Professional Resume</h3>                    <p class="resume-description">View my complete professional background, skills, and qualifications. My resume includes detailed information about my education, projects, technical skills, and achievements.</p>
-                    <div class="resume-actions">
-                        <a href="media/Resume.pdf" class="resume-btn" target="_blank" rel="noopener noreferrer" aria-label="View my resume in a new tab">View Resume</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    <hr width="80%">
-    <h2 class="section-heading" id="socials-heading">Connect With Me</h2>
-        <div id="socials">
-            <div class="socials-container">
-                <div class="social-card github-card">
-                    <div class="social-icon-wrapper">
-                        <img class="social-icon" src="https://cdn-icons-png.flaticon.com/512/25/25231.png" alt="GitHub">
-                    </div>
-                    <h3 class="social-title">GitHub</h3>
-                    <p class="social-username">@Hardik1106</p>
-                    <a href="https://github.com/Hardik1106" class="social-btn" rel="noopener noreferrer" target="_blank" aria-label="Visit my GitHub profile">View Profile</a>
-                </div>
-                
-                <div class="social-card linkedin-card">
-                    <div class="social-icon-wrapper">
-                        <img class="social-icon" src="https://cdn-icons-png.flaticon.com/512/174/174857.png" alt="LinkedIn">
-                    </div>
-                    <h3 class="social-title">LinkedIn</h3>
-                    <p class="social-username">Hardik Chadha</p>
-                    <a href="https://www.linkedin.com/in/hardik-chadha-876338266/" class="social-btn" rel="noopener noreferrer" target="_blank" aria-label="Visit my LinkedIn profile">Connect</a>
-                </div>
-                
-                <div class="social-card facebook-card">
-                    <div class="social-icon-wrapper">
-                        <img class="social-icon" src="https://cdn-icons-png.flaticon.com/512/124/124010.png" alt="Facebook">
-                    </div>
-                    <h3 class="social-title">Facebook</h3>
-                    <p class="social-username">Hardik Chadha</p>
-                    <a href="https://www.facebook.com/profile.php?id=100095274043373" class="social-btn" rel="noopener noreferrer" target="_blank" aria-label="Visit my Facebook profile">Follow</a>
-                </div>
-                
-                <div class="social-card email-card">
-                    <div class="social-icon-wrapper">
-                        <img class="social-icon" src="https://cdn-icons-png.flaticon.com/512/552/552486.png" alt="Email">
-                    </div>
-                    <h3 class="social-title">Email</h3>
-                    <p class="social-username">hardik.chadha@research.iiit.ac.in</p>
-                    <a href="mailto:hardik.chadha@research.iiit.ac.in" class="social-btn" aria-label="Send me an email">Contact Me</a>
-                </div>
-            </div>
-        </div>
-        <footer>
-            <p>Last Updated: 15th May, 2025</p>
-        </footer>
+</footer>
 </body>
 </html>
