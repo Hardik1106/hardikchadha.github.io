@@ -8,6 +8,7 @@ All the content lives in the `data/` folder. Edit those files; you don't need to
 | --- | --- |
 | `data/profile.js` | Name, intro line, photo, résumé, email, links (GitHub, LinkedIn, SERC profile) and the About paragraphs |
 | `data/news.js` | Dated updates (section stays hidden while empty) |
+| `data/about.js` | The "Currently" block and quick facts in About |
 | `data/research.js` | Research intro line and entries (`featured: true` highlights one) |
 | `data/experience.js` | Teaching, internships, jobs |
 | `data/publications.js` | Papers (shows "Coming soon" while empty) |

@@ -30,8 +30,8 @@ SITE.profile = {
 
     // About section: one entry per paragraph
     about: [
-        "I'm a dual-degree (B.Tech + MS) Computer Science student at IIIT Hyderabad, originally from Jalandhar, Punjab.",
-        "Beyond computer science, I'm excited by science and technology more broadly, especially space.",
-        "I also play table tennis, and have represented Punjab at the national level."
+        "I'm a dual-degree (B.Tech + MS) Computer Science student at IIIT Hyderabad, interested in a simple question: how do we know a program really does what it's meant to do?",
+        "As AI agents get better at writing code, the hard part is shifting from writing programs to trusting them. That's why I work on **formal methods and verification**: using logic, specifications and rigorous testing to show that software behaves correctly, especially where bugs are hardest to spot, such as in concurrent programs.",
+        "Outside research, I'm a sports person at heart. I've played table tennis for Punjab at the national level, chess is how I unwind, and space is the rabbit hole I keep falling back into."
     ]
 };

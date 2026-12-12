@@ -27,7 +27,7 @@ SITE.projects = [
         tags: ["C", "Operating systems"]
     },
     {
-        title: "Gas Analyzer",
+        title: "LoRa Gas-Leak Monitor",
         url: "https://github.com/Hardik1106/ESW-Project",
         when: "Monsoon 2024",
         description: "A long-range gas-leak monitor: an ESP32 with an MQ-2 sensor sends readings over LoRa radio to a gateway that uploads them to ThingSpeak, and a dashboard sends WhatsApp alerts through Twilio. I wrote the ESP32 firmware and designed the 3D-printed enclosures.",

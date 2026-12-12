@@ -39,6 +39,7 @@
 
     <!-- Content lives in /data. Edit those files to update the site. -->
     <script src="data/profile.js" defer></script>
+    <script src="data/about.js" defer></script>
     <script src="data/skills.js" defer></script>
     <script src="data/news.js" defer></script>
     <script src="data/research.js" defer></script>
@@ -77,6 +78,7 @@
 </header>
 
 <main id="main">
+    <div class="sky" aria-hidden="true"></div>
     <section class="wrap hero" id="top">
         <div class="hero-text">
             <p class="eyebrow" id="hero-tagline"></p>
@@ -84,9 +86,17 @@
             <p class="lede" id="hero-intro"></p>
             <div class="actions" id="hero-actions"></div>
         </div>
-        <figure class="portrait">
-            <div class="orbit" aria-hidden="true"><span class="planet"></span><span class="moon"></span></div>
+        <!-- The photo is the Sun: the four inner planets sit where they really are today
+             (angles from NASA JPL orbital elements; distances compressed to fit).
+             Hover or tap runs a gentle time-lapse with a date. Driven by main.js. -->
+        <figure class="portrait" data-orrery>
+            <svg class="orbits" viewBox="0 0 100 100" aria-hidden="true"></svg>
             <img id="hero-photo" alt="" width="800" height="800">
+            <span class="planet p-mercury" aria-hidden="true"></span>
+            <span class="planet p-venus" aria-hidden="true"></span>
+            <span class="planet p-earth" aria-hidden="true"><em>you are here</em></span>
+            <span class="planet p-mars" aria-hidden="true"></span>
+            <figcaption class="orrery-caption" aria-live="off"></figcaption>
         </figure>
     </section>
 
@@ -96,6 +106,8 @@
             <h2 class="section-title reveal">About</h2>
             <div class="section-body">
                 <div class="prose reveal" id="about-text"></div>
+                <ul class="facts reveal" id="facts"></ul>
+                <div class="currently card reveal" id="currently"></div>
                 <div class="skills" id="skills"></div>
             </div>
         </div>
@@ -110,7 +122,7 @@
 
     <section class="section" id="research">
         <div class="wrap section-grid">
-            <h2 class="section-title reveal">Research</h2>
+            <h2 class="section-title reveal">Research interests</h2>
             <div class="section-body" id="research-list"></div>
         </div>
     </section>

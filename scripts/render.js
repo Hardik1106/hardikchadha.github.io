@@ -133,6 +133,45 @@
             list(g.items, function (s) { return '<li>' + esc(s) + '</li>'; }) + '</ul></div>';
     }));
 
+    /* ---------- about: quick facts + "Currently" ---------- */
+    var I = function (d, fill) {
+        return '<svg class="i' + (fill ? ' i-fill' : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + d + '</svg>';
+    };
+    var ABOUT_ICONS = {
+        logic:  '<span class="glyph">⊢</span>',
+        learn:  I('<path d="M2 9.5 12 5l10 4.5-10 4.5L2 9.5z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5"/>'),
+        book:   I('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>'),
+        ball:   '<span class="dot-ball"></span>',
+        chess:  '<span class="glyph glyph-chess">♞</span>',
+        pin:    I('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),
+        planet: I('<circle cx="12" cy="12" r="5"/><path d="M4.5 15.5C2 17.5 1.5 19 2.2 19.7c1.3 1.3 6.6-1.6 11.8-6.8s8.1-10.5 6.8-11.8c-.7-.7-2.2-.2-4.2 2.3"/>'),
+        code:   I('<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>'),
+        star:   I('<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'),
+        music:  I('<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>'),
+        camera: I('<path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/>')
+    };
+    var iconFor = function (name) { return ABOUT_ICONS[name] || ABOUT_ICONS.star; };
+
+    var facts = (S.facts || []).filter(function (f) { return f && f.text; });
+    fill('facts', list(facts, function (f) {
+        return '<li><span class="fact-icon">' + iconFor(f.icon) + '</span>' + fmt(f.text) + '</li>';
+    }));
+    if (!facts.length) { var fe = document.getElementById('facts'); if (fe) fe.remove(); }
+
+    var cur = S.currently || {};
+    var curItems = (cur.items || []).filter(function (it) { return it && it.text; });
+    if (curItems.length) {
+        fill('currently',
+            '<div class="currently-head"><h3><span class="live-dot" aria-hidden="true"></span>' + esc(cur.title || 'Currently') + '</h3>' +
+            (cur.updated ? '<span>' + esc(cur.updated) + '</span>' : '') + '</div>' +
+            '<ul>' + list(curItems, function (it) {
+                return '<li><span class="cur-icon">' + iconFor(it.icon) + '</span><span class="cur-body"><span class="cur-label">' + esc(it.label) +
+                    '</span><span class="cur-text">' + fmt(it.text) + '</span></span></li>';
+            }) + '</ul>');
+    } else {
+        var ce0 = document.getElementById('currently'); if (ce0) ce0.remove();
+    }
+
     /* ---------- news (hidden while empty) ---------- */
     var news = S.news || [];
     if (news.length) {
