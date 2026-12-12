@@ -9,28 +9,28 @@ SITE.projects = [
         title: "Buy-Sell Marketplace",
         url: "https://github.com/Hardik1106/Buy-Sell",
         when: "Jan 2025",
-        description: "A full-stack marketplace with authentication, product listings, order management and role-based workflows for buyers, sellers and delivery staff.",
+        description: "A campus marketplace with listings, cart and orders, OTP-verified delivery and a Gemini-powered help chatbot. Login uses JWT, reCAPTCHA and campus single sign-on.",
         tags: ["MongoDB", "Express", "React", "Node.js"]
     },
     {
         title: "Distributed Network File System",
         url: "https://github.com/Hardik1106/Distributed-File-System",
         when: "Sep – Nov 2024",
-        description: "Designed and implemented the naming server of a distributed file system, coordinating clients and storage servers for file discovery and request routing.",
-        tags: ["C++", "Networks"]
+        description: "A distributed file system in C where a naming server routes client requests to storage servers over TCP, with replication to backup servers. In a team of four, I worked on the naming server's request handling, LRU cache and logging.",
+        tags: ["C", "Sockets", "Multithreading"]
     },
     {
         title: "C Shell",
         url: "https://github.com/Hardik1106/Shell",
         when: "Aug 2024",
-        description: "A Linux shell built from scratch in C: command execution, directory navigation, signal handling (Ctrl+C, Ctrl+Z), foreground and background processes, and custom commands.",
+        description: "A Linux shell written from scratch in C, with its own commands (hop, reveal, seek, proclore, log), foreground and background jobs, and signal handling.",
         tags: ["C", "Operating systems"]
     },
     {
         title: "Gas Analyzer",
         url: "https://github.com/Kushal-Mangla/ESW-Project/tree/main",
-        when: "",
-        description: "A gas-leak detection module that sends data over LoRa in areas without internet.",
-        tags: ["Node.js", "LoRaWAN", "PCB design"]
+        when: "Monsoon 2024",
+        description: "A long-range gas-leak monitor: an ESP32 with an MQ-2 sensor sends readings over LoRa radio to a gateway that uploads them to ThingSpeak, and a dashboard sends WhatsApp alerts through Twilio. I wrote the ESP32 firmware and designed the 3D-printed enclosures.",
+        tags: ["ESP32", "LoRa", "Node.js", "Twilio", "PCB design"]
     }
 ];
