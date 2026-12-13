@@ -10,6 +10,7 @@ SITE.experience = [
         org: "IIIT Hyderabad",
         when: "",
         points: [
+            "**Software Systems Development** (M.Tech, 1st year): helped run lab sessions and evaluate assignments for a 100+ student course on shell scripting, Git, databases, Python (including property-based testing) and full-stack web development.",
             "**Foundations of Trustworthy Parallel Computing**: evaluated coursework and exams, and mentored 20+ students in parallel programming, synchronization, memory consistency models and concurrent systems.",
             "**Python Core and Applied Concepts for Reliable Data Science Workflows**: mentored 70+ students and ran doubt-solving sessions for a distance-learning data science programme."
         ]
