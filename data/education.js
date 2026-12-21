@@ -12,7 +12,7 @@ SITE.education = [
         school: "IIIT Hyderabad",
         when: "Jul 2023 – Present",
         degree: "Dual degree, B.Tech + MS in Computer Science & Engineering",
-        score: "9.26",
+        score: "9.35",
         scoreLabel: "CGPA",
         coursework: [
             {
