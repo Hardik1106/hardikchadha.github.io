@@ -1,6 +1,6 @@
 /* Site behaviour: theme toggle, mobile menu, active nav link, scroll progress,
    scroll reveal, card spotlight, hero glow + photo tilt, coursework tabs and
-   the animated litmus test, the live inner solar system around the photo, the starfield and
+   the store-buffering step-through, the live inner solar system around the photo, the starfield and
    a hello in the developer console. */
 (function () {
     var root = document.documentElement;
@@ -90,41 +90,18 @@
         e.preventDefault();
     });
 
-    /* ---------- Litmus test animation ---------- */
-    function Litmus(el) {
-        var steps = el.querySelectorAll('[data-step]');
-        var untils = el.querySelectorAll('[data-until]');
-        var n = 0, timer = null;
-        function show(k) {
-            steps.forEach(function (s) {
-                var st = +s.dataset.step;
-                s.classList.toggle('on', st <= k);
-                s.classList.toggle('now', st === k);
-            });
-            untils.forEach(function (s) { s.classList.toggle('gone', k >= +s.dataset.until); });
-        }
-        // 0 = reset, 1..6 = steps, then hold on the result for a few beats
-        function tick() {
-            n = n >= 9 ? 0 : n + 1;
-            show(Math.min(n, 6));
-            timer = setTimeout(tick, n === 0 ? 700 : 1150);
-        }
-        this.start = function () { if (!timer) tick(); };
-        this.stop = function () { clearTimeout(timer); timer = null; };
-        this.final = function () { show(6); };
-    }
-    var litmusEls = document.querySelectorAll('[data-litmus]');
-    if (reduceMotion || !('IntersectionObserver' in window)) {
-        litmusEls.forEach(function (el) { new Litmus(el).final(); });
-    } else {
-        var litmusObserver = new IntersectionObserver(function (entries) {
-            entries.forEach(function (en) {
-                var l = en.target._litmus || (en.target._litmus = new Litmus(en.target));
-                if (en.isIntersecting) l.start(); else l.stop();
-            });
-        }, { threshold: 0.35 });
-        litmusEls.forEach(function (el) { litmusObserver.observe(el); });
-    }
+    /* ---------- Store-buffering figure: manual step-through ----------
+       Each click advances data-step (0-5); the CSS does all the animation.
+       Every part of the figure is always laid out, so its size never changes. */
+    document.querySelectorAll('[data-sb]').forEach(function (fig) {
+        var btn = fig.querySelector('.sb-btn'), LAST = 5;
+        btn.addEventListener('click', function () {
+            var k = +fig.dataset.step;
+            k = k >= LAST ? 0 : k + 1;
+            fig.dataset.step = k;
+            btn.textContent = k === 0 ? 'Step through' : (k === LAST ? 'Reset' : 'Next (' + (k + 1) + '/' + LAST + ')');
+        });
+    });
 
     /* ---------- The inner solar system around the photo ----------
        The photo is the Sun. Each planet is drawn at its real heliocentric

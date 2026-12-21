@@ -48,25 +48,30 @@
     };
     var CAP = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.5 12 5l10 4.5-10 4.5L2 9.5z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5M22 9.5V15"/></svg>';
 
-    /* Animated store-buffering (SB) litmus test. Steps are played by main.js. */
+    /* Store-buffering (SB) litmus test as a still figure. The "Step through"
+       button (main.js) walks through why both reads can return 0. */
     var LITMUS =
-        '<div class="litmus" data-litmus role="img" aria-label="Store-buffering litmus test: Thread 0 writes x and reads y, Thread 1 writes y and reads x. Both writes wait in store buffers, so both reads return 0. This outcome is allowed under x86-TSO and forbidden under sequential consistency.">' +
-        '<div class="lt-head" aria-hidden="true"><span>Store buffering</span><span class="lt-model">x86-TSO</span></div>' +
-        '<div class="lt-threads" aria-hidden="true">' +
-            '<div class="lt-thread"><p class="lt-name">Thread 0</p>' +
-                '<div class="lt-op" data-step="1">x = 1</div>' +
-                '<div class="lt-op" data-step="3">r0 = y <b class="lt-val" data-step="3">0</b></div>' +
-                '<div class="lt-buf"><span class="lt-chip" data-step="1" data-until="5">x=1</span><small>buffer</small></div></div>' +
-            '<div class="lt-thread"><p class="lt-name">Thread 1</p>' +
-                '<div class="lt-op" data-step="2">y = 1</div>' +
-                '<div class="lt-op" data-step="4">r1 = x <b class="lt-val" data-step="4">0</b></div>' +
-                '<div class="lt-buf"><span class="lt-chip" data-step="2" data-until="5">y=1</span><small>buffer</small></div></div>' +
+        '<figure class="sb" data-sb data-step="0">' +
+        '<figcaption class="sb-head"><span>Store buffering</span><small>a classic weak-memory test</small></figcaption>' +
+        '<p class="sb-init">Initially <code>x = y = 0</code></p>' +
+        '<div class="sb-threads">' +
+            '<div class="sb-thread"><p>Thread 0</p><code class="s1">x = 1</code><code class="s3">r0 = y<b>0</b></code><div class="sb-buf">buffer <span class="s1">x=1</span></div></div>' +
+            '<div class="sb-thread"><p>Thread 1</p><code class="s2">y = 1</code><code class="s4">r1 = x<b>0</b></code><div class="sb-buf">buffer <span class="s2">y=1</span></div></div>' +
         '</div>' +
-        '<div class="lt-mem" aria-hidden="true"><small>memory</small>' +
-            '<span>x = <b class="lt-mv" data-step="5"><i>0</i><i>1</i></b></span>' +
-            '<span>y = <b class="lt-mv" data-step="5"><i>0</i><i>1</i></b></span></div>' +
-        '<p class="lt-result" data-step="6" aria-hidden="true"><b>r0 = 0, r1 = 0</b> is allowed under TSO, impossible under sequential consistency.</p>' +
-        '</div>';
+        '<div class="sb-mem">memory <code>x = <span class="roll"><i>0</i><i>1</i></span></code> <code>y = <span class="roll"><i>0</i><i>1</i></span></code></div>' +
+        '<p class="sb-q">Can both reads return 0?</p>' +
+        '<div class="sb-ans"><span>Sequential consistency <b class="no">no</b></span><span>x86-TSO <b class="yes">yes</b></span></div>' +
+        // all captions share one grid cell, so the figure is always as tall as the longest one
+        '<p class="sb-caption" aria-live="polite">' +
+            '<span class="c0">Step through to see why both reads can return 0.</span>' +
+            '<span class="c1">Thread 0 writes x = 1. The write waits in its store buffer; memory still has x = 0.</span>' +
+            '<span class="c2">Thread 1 writes y = 1. It also waits, in Thread 1\u2019s own buffer.</span>' +
+            '<span class="c3">Thread 0 reads y. Memory still says 0, so r0 = 0.</span>' +
+            '<span class="c4">Thread 1 reads x. Memory still says 0, so r1 = 0.</span>' +
+            '<span class="c5">Only now do the buffers drain. Both reads already returned 0: allowed on x86-TSO, impossible under sequential consistency.</span>' +
+        '</p>' +
+        '<button class="sb-btn" type="button">Step through</button>' +
+        '</figure>';
 
     /* One list entry: used by Research, Experience, Education, Publications.
        o = { title, url, when, meta, desc, points, tags, links, extra, featured, visual, cls } */
